@@ -113,7 +113,7 @@ struct CheckView: View {
         
     // Add this at the top of your CheckView, inside the struct
     // This will read the path from your app's Settings
-    private var executablePath: String = "\(UserDefaults.standard.string(forKey: SettingsKey.clamAVPath))clamscan" // Default path
+    private var executablePath: String = "\(UserDefaults.standard.string(forKey: SettingsKey.clamAVPath) ?? "/opt/homebrew/bin/")clamscan" // Default path
 
     private func runScanCommand(for area: ScanArea) {
         // --- 1. Determine the exact path to scan ---

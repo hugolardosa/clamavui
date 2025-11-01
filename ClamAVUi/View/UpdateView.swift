@@ -64,7 +64,7 @@ struct UpdateView: View {
                 .navigationTitle("Atualizar a BD do ClamAv")
     }
     
-    private var executablePath: String = "\(UserDefaults.standard.string(forKey: SettingsKey.clamAVPath))freshclam"
+    private var executablePath: String = "\(UserDefaults.standard.string(forKey: SettingsKey.clamAVPath) ?? "/opt/homebrew/bin/")freshclam"
 
     private func runUpdateCommand() {
 
